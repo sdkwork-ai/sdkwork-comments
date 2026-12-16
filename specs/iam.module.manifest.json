@@ -8,37 +8,82 @@
       {
         "code": "comments.comments.moderate",
         "description": "Permission comments.comments.moderate",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "comments.comments_comments"
       },
       {
         "code": "comments.comments.read",
         "description": "Permission comments.comments.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "comments.comments_comments"
       },
       {
         "code": "comments.comments.write",
         "description": "Permission comments.comments.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "comments.comments_comments"
       },
       {
         "code": "comments.moderation.read",
         "description": "Permission comments.moderation.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "comments.comments_moderation"
       },
       {
         "code": "comments.moderation.write",
         "description": "Permission comments.moderation.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "comments.comments_moderation"
       },
       {
         "code": "comments.reactions.write",
         "description": "Permission comments.reactions.write",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "comments.comments_reactions"
       },
       {
         "code": "comments.threads.read",
         "description": "Permission comments.threads.read",
-        "source": "openapi"
+        "source": "openapi",
+        "group": "comments.comments_threads"
+      }
+    ],
+    "groups": [
+      {
+        "code": "comments.comments_comments",
+        "name": "Comments",
+        "description": "Permission bundle owned by comments for comments",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "comments.comments_moderation",
+        "name": "Moderation",
+        "description": "Permission bundle owned by comments for moderation",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "comments.comments_reactions",
+        "name": "Reactions",
+        "description": "Permission bundle owned by comments for reactions",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
+      },
+      {
+        "code": "comments.comments_threads",
+        "name": "Threads",
+        "description": "Permission bundle owned by comments for threads",
+        "kind": "feature",
+        "status": "active",
+        "since": "1.0.0",
+        "replacementGroup": null
       }
     ]
   },
