@@ -415,3 +415,8 @@ CREATE INDEX IF NOT EXISTS idx_comments_comment_rating
   WHERE rating IS NOT NULL;
 
 COMMIT;
+
+-- Reference/FK and tenant-scope supporting indexes (DATABASE_SPEC.md section 10.1,
+-- DB180; baseline parity with 0004_comments_reference_indexes).
+CREATE INDEX IF NOT EXISTS idx_comments_comment_root_comment_id
+    ON comments_comment (root_comment_id);
