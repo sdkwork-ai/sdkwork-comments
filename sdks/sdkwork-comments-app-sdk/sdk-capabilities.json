@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:a6dfe40e8312b79296b8f5366cc263701a4ffc8461e523f0ab1a93cdf2dcd7b5",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-comments-app-sdk",
+  "sdkName": "sdkwork-comments-app-sdk",
+  "title": "SDKWork Comments App API",
+  "sdkOwner": "sdkwork-comments",
+  "apiAuthority": "sdkwork-comments-app-api",
+  "apiPrefix": "/app/v3/api",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": "SdkworkAppClient",
+  "packageName": "@sdkwork/comments-app-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/comments-app-sdk",
+      "transportPackageName": "sdkwork-comments-app-sdk-generated-typescript",
+      "workspace": "sdkwork-comments-app-sdk-typescript",
+      "generatedOutput": "sdkwork-comments-app-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-comments-app-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/comments-app-sdk",
+      "status": "materialized",
+      "version": "1.0.0"
+    },
+    {
+      "language": "flutter",
+      "packageName": "sdkwork_comments_app_sdk_flutter",
+      "transportPackageName": "sdkwork-comments-app-sdk-generated-typescript",
+      "workspace": "sdkwork-comments-app-sdk-flutter",
+      "generatedOutput": "sdkwork-comments-app-sdk-flutter/generated/server-openapi",
+      "generatedReadme": "sdkwork-comments-app-sdk-flutter/generated/server-openapi/README.md",
+      "install": "flutter pub add sdkwork_comments_app_sdk_flutter",
+      "status": "materialized",
+      "version": "1.0.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "comments",
+      "tag": "comments",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "comments.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/comments/threads/{threadId}/comments",
+          "auth": "dual-token",
+          "summary": "List comments in a thread."
+        },
+        {
+          "operationId": "create",
+          "callPath": "comments.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/comments/threads/{threadId}/comments",
+          "auth": "dual-token",
+          "summary": "Create a comment in a thread."
+        },
+        {
+          "operationId": "update",
+          "callPath": "comments.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/app/v3/api/comments/comments/{commentId}",
+          "auth": "dual-token",
+          "summary": "Update an existing comment."
+        },
+        {
+          "operationId": "delete",
+          "callPath": "comments.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/comments/comments/{commentId}",
+          "auth": "dual-token",
+          "summary": "Delete an existing comment."
+        }
+      ]
+    },
+    {
+      "name": "comments.reactions",
+      "tag": "comments",
+      "operations": [
+        {
+          "operationId": "reactions.update",
+          "callPath": "comments.reactions.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/app/v3/api/comments/comments/{commentId}/reactions/{reactionType}",
+          "auth": "dual-token",
+          "summary": "Create or replace a comment reaction."
+        },
+        {
+          "operationId": "reactions.delete",
+          "callPath": "comments.reactions.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/comments/comments/{commentId}/reactions/{reactionType}",
+          "auth": "dual-token",
+          "summary": "Delete a comment reaction."
+        }
+      ]
+    },
+    {
+      "name": "comments.threads",
+      "tag": "comments",
+      "operations": [
+        {
+          "operationId": "threads.retrieve",
+          "callPath": "comments.threads.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/comments/threads/{threadId}/summary",
+          "auth": "dual-token",
+          "summary": "Get a comments thread summary."
+        }
+      ]
+    },
+    {
+      "name": "engagement.favorites",
+      "tag": "engagement",
+      "operations": [
+        {
+          "operationId": "favorites.update",
+          "callPath": "engagement.favorites.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/app/v3/api/engagement/targets/{targetKind}/{targetId}/favorites",
+          "auth": "dual-token",
+          "summary": "Favorite any supported content target."
+        },
+        {
+          "operationId": "favorites.delete",
+          "callPath": "engagement.favorites.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/engagement/targets/{targetKind}/{targetId}/favorites",
+          "auth": "dual-token",
+          "summary": "Remove a favorite from any supported content target."
+        }
+      ]
+    },
+    {
+      "name": "engagement.likes",
+      "tag": "engagement",
+      "operations": [
+        {
+          "operationId": "likes.update",
+          "callPath": "engagement.likes.update",
+          "action": "update",
+          "httpMethod": "PUT",
+          "path": "/app/v3/api/engagement/targets/{targetKind}/{targetId}/likes",
+          "auth": "dual-token",
+          "summary": "Like any supported content target."
+        },
+        {
+          "operationId": "likes.delete",
+          "callPath": "engagement.likes.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/app/v3/api/engagement/targets/{targetKind}/{targetId}/likes",
+          "auth": "dual-token",
+          "summary": "Remove a like from any supported content target."
+        }
+      ]
+    },
+    {
+      "name": "engagement.targets",
+      "tag": "engagement",
+      "operations": [
+        {
+          "operationId": "targets.retrieve",
+          "callPath": "engagement.targets.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/engagement/targets/{targetKind}/{targetId}/summary",
+          "auth": "dual-token",
+          "summary": "Get cross-content engagement summary for a target."
+        }
+      ]
+    },
+    {
+      "name": "engagement.visits",
+      "tag": "engagement",
+      "operations": [
+        {
+          "operationId": "visits.create",
+          "callPath": "engagement.visits.create",
+          "action": "create",
+          "httpMethod": "POST",
+          "path": "/app/v3/api/engagement/targets/{targetKind}/{targetId}/visits",
+          "auth": "dual-token",
+          "summary": "Record a visit for any supported content target."
+        },
+        {
+          "operationId": "visits.list",
+          "callPath": "engagement.visits.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/engagement/visits",
+          "auth": "dual-token",
+          "summary": "List the current user's cross-content visit history."
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/comments-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-comments-app-sdk-typescript/generated/server-openapi/README.md",
+      "sdkwork-comments-app-sdk-flutter/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": []
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:547f88d8fe3760d91c4607d7d8c2652d9040bcfa9c11ae537e37e1f71bb7b111",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-comments-backend-sdk",
+  "sdkName": "sdkwork-comments-backend-sdk",
+  "title": "SDKWork Comments Backend API",
+  "sdkOwner": "sdkwork-comments",
+  "apiAuthority": "sdkwork-comments-backend-api",
+  "apiPrefix": "/backend/v3/api",
+  "surface": "backend-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token"
+  ],
+  "primaryClient": null,
+  "packageName": "@sdkwork/comments-backend-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/comments-backend-sdk",
+      "transportPackageName": "sdkwork-comments-backend-sdk-generated-typescript",
+      "workspace": "sdkwork-comments-backend-sdk-typescript",
+      "generatedOutput": "sdkwork-comments-backend-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-comments-backend-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/comments-backend-sdk",
+      "status": "materialized",
+      "version": "1.0.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "comments",
+      "tag": "comments",
+      "operations": [
+        {
+          "operationId": "list",
+          "callPath": "comments.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/comments/threads/{threadId}/comments",
+          "auth": "dual-token",
+          "summary": "List comments in a thread for backend administration."
+        },
+        {
+          "operationId": "delete",
+          "callPath": "comments.delete",
+          "action": "delete",
+          "httpMethod": "DELETE",
+          "path": "/backend/v3/api/comments/comments/{commentId}",
+          "auth": "dual-token",
+          "summary": "Delete a comment as a backend operator."
+        }
+      ]
+    },
+    {
+      "name": "comments.moderation",
+      "tag": "comments",
+      "operations": [
+        {
+          "operationId": "moderation.update",
+          "callPath": "comments.moderation.update",
+          "action": "update",
+          "httpMethod": "PATCH",
+          "path": "/backend/v3/api/comments/comments/{commentId}/moderation",
+          "auth": "dual-token",
+          "summary": "Apply a moderation decision to a comment."
+        }
+      ]
+    },
+    {
+      "name": "comments.moderation.cases",
+      "tag": "comments",
+      "operations": [
+        {
+          "operationId": "moderation.cases.list",
+          "callPath": "comments.moderation.cases.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/comments/moderation/cases",
+          "auth": "dual-token",
+          "summary": "List comments moderation cases."
+        }
+      ]
+    },
+    {
+      "name": "comments.threads",
+      "tag": "comments",
+      "operations": [
+        {
+          "operationId": "threads.list",
+          "callPath": "comments.threads.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/comments/threads",
+          "auth": "dual-token",
+          "summary": "List comments threads for backend administration."
+        },
+        {
+          "operationId": "threads.retrieve",
+          "callPath": "comments.threads.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/comments/threads/{threadId}/summary",
+          "auth": "dual-token",
+          "summary": "Get a backend comments thread summary."
+        }
+      ]
+    },
+    {
+      "name": "engagement.targets",
+      "tag": "engagement",
+      "operations": [
+        {
+          "operationId": "targets.retrieve",
+          "callPath": "engagement.targets.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/engagement/targets/{targetKind}/{targetId}/summary",
+          "auth": "dual-token",
+          "summary": "Get backend cross-content engagement summary for a target."
+        }
+      ]
+    },
+    {
+      "name": "engagement.visits",
+      "tag": "engagement",
+      "operations": [
+        {
+          "operationId": "visits.list",
+          "callPath": "engagement.visits.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/backend/v3/api/engagement/visits",
+          "auth": "dual-token",
+          "summary": "List cross-content visit history for backend inspection."
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/comments-backend-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-comments-backend-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": null,
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": []
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
